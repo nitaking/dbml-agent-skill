@@ -96,7 +96,7 @@ npx -y -p @dbml/cli dbml2sql examples/prisma-blog/schema.dbml -o /dev/null
 
 - [dbdiagram.io](https://dbdiagram.io): paste the file into the editor.
 - macOS Quick Look: select the file in Finder and press Space, or run `qlmanage -p schema.dbml`. This needs a Quick Look extension that supports DBML.
-- [DBML Viewer](https://macdbmlviewer.com/?ref=skill): a macOS app with a DBML Quick Look extension, made by the author of this skill.
+- [DBML Viewer](https://macdbmlviewer.com/?utm_source=dbml-agent-skill): a macOS app with a DBML Quick Look extension, made by the author of this skill.
 
 ## License
 
