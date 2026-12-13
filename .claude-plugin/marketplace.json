@@ -1,0 +1,13 @@
+{
+  "name": "dbml-agent-skill",
+  "owner": {
+    "name": "nitaking"
+  },
+  "plugins": [
+    {
+      "name": "dbml-schema",
+      "source": "./",
+      "description": "Generate and maintain schema.dbml from a project's real schema sources."
+    }
+  ]
+}

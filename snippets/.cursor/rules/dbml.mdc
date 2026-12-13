@@ -1,0 +1,14 @@
+---
+description: Keep schema.dbml in sync with the database schema (migrations, Prisma, SQL DDL, ORM models)
+globs: schema.dbml,**/*.dbml,**/schema.prisma,**/migrations/**
+alwaysApply: false
+---
+
+`schema.dbml` documents the database in DBML (https://dbml.dbdiagram.io/docs).
+
+- Source of truth: migrations first, then declarative schema files (Prisma, SQL DDL), then ORM models. Never invent tables, columns or relationships.
+- Use database names (after `@map` / `@@map` / `db_table`) and database column types.
+- Record foreign keys with short-form refs, e.g. `Ref: posts.author_id > users.id [delete: cascade]`. Only for real foreign keys or ORM relations.
+- Group tables by domain with `TableGroup`, and use `Note` to explain intent the schema cannot show.
+- Put each column, enum value and group member on its own line.
+- After editing, validate: `npx -y -p @dbml/cli dbml2sql schema.dbml -o /dev/null`. Output containing `ERROR:` means invalid (the exit code is 0 either way). Delete `dbml-error.log` afterwards.

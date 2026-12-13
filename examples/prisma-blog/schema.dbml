@@ -1,0 +1,89 @@
+// Generated from schema.prisma. Table and column names follow @@map / @map,
+// because DBML describes the database, not the Prisma client.
+
+Project blog {
+  database_type: 'PostgreSQL'
+  Note: 'Example blog schema used to demonstrate the dbml-schema skill.'
+}
+
+Enum role {
+  USER
+  ADMIN [note: 'Can moderate posts and comments']
+}
+
+Table users {
+  id integer [pk, increment]
+  email text [unique, not null]
+  name text
+  role role [not null, default: 'USER']
+  created_at timestamp [not null, default: `now()`]
+
+  Note: 'Accounts that can sign in and write posts or comments.'
+}
+
+Table profiles {
+  id integer [pk, increment]
+  bio text
+  user_id integer [unique, not null]
+
+  Note: 'Optional 1:1 extension of users. Deleted together with the user.'
+}
+
+Table posts {
+  id integer [pk, increment]
+  title text [not null]
+  body text [not null]
+  published boolean [not null, default: false]
+  author_id integer [not null]
+  published_at timestamp [note: 'NULL until the post is published']
+
+  indexes {
+    (author_id, published_at)
+  }
+}
+
+Table comments {
+  id integer [pk, increment]
+  body text [not null]
+  post_id integer [not null]
+  author_id integer [not null]
+}
+
+Table tags {
+  id integer [pk, increment]
+  name text [unique, not null]
+}
+
+Table post_tags {
+  post_id integer [not null]
+  tag_id integer [not null]
+
+  indexes {
+    (post_id, tag_id) [pk]
+  }
+
+  Note: 'Join table for the many-to-many relation between posts and tags.'
+}
+
+Ref: profiles.user_id - users.id [delete: cascade]
+Ref: posts.author_id > users.id
+Ref: comments.post_id > posts.id [delete: cascade]
+Ref: comments.author_id > users.id
+Ref: post_tags.post_id > posts.id [delete: cascade]
+Ref: post_tags.tag_id > tags.id [delete: cascade]
+
+TableGroup accounts {
+  users
+  profiles
+
+  Note: 'Identity and per-user data.'
+}
+
+TableGroup content {
+  posts
+  comments
+  tags
+  post_tags
+
+  Note: 'Everything a user publishes.'
+}
